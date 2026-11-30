@@ -262,11 +262,11 @@ h1 {
     background-color: #18191a;
     padding: 35px 20px;
     display: flex;
-    flex: 1;
+    max-width: 960px;
     flex-direction: column;
-    margin: 50px 0 20px 0;
-    border-top:1px solid #3a3b3c ;
-    border-bottom:1px solid #3a3b3c ;
+    margin: 50px auto 20px ;
+    border-top:5px solid #3a3b3c ;
+    border-bottom:5px solid #3a3b3c ;
 }
 
 .catchy > h2 {

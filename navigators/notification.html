@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vanguardian - Notifications</title>
     <link rel="icon" href="../images/others/logo.jpg">
-    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/notification-styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+
 </head>
 <body>
+
     <header class="hdr">
         <div class="hdr-in">
             <a class="br" href="../index.html">
@@ -22,17 +24,13 @@
             </a>
 
             <nav class="nav">
-                <a class="nav-a" href="../index.html" title="Newsfeed">
+                <a class="nav-a" href="relatedpost.html" title="Newsfeed">
                     <img src="../images/navigation/feed.jpg" alt="">
                     <span>Newsfeed</span>
                 </a>
-                <a class="nav-a on" href="notification.html" title="Notifications">
+                <a class="nav-a" href="notification.html" title="Notifications">
                     <img src="../images/navigation/notification.jpg" alt="">
                     <span>Notifications</span>
-                </a>
-                <a class="nav-a" href="contact.html" title="Contact">
-                    <img src="../images/navigation/contact.jpg" alt="">
-                    <span>Contact</span>
                 </a>
                 <a class="acct" href="account.html" title="Account">
                     <img src="../images/navigation/account.jpg" alt="">
@@ -40,5 +38,54 @@
             </nav>
         </div>
     </header>
+    <main class="content">
+        <section class="notif" aria-labelledby="notifications-title">
+            <div class="notif-head">
+                <h1 id="notifications-title">Notifications</h1>
+                <a class="mark-read" href="#">Mark all as read</a>
+            </div>
+
+            <div class="tabs" aria-label="Notification filters">
+                <a class="tab active" href="#">All</a>
+                <a class="tab" href="#">Unread</a>
+            </div>
+
+            <div class="notif-list">
+                <article class="notif-item uread">
+                    <img class="notif-icon" src="../images/interaction/react.jpg" alt="">
+                    <div class="notif-body">
+                        <p><strong>Maria Santos</strong> reacted to your post.</p>
+                        <span>5 minutes ago</span>
+                    </div>
+                    <span class="unread-dot" aria-label="Unread"></span>
+                </article>
+
+                <article class="notif-item uread">
+                    <img class="notif-icon" src="../images/interaction/comment.jpg" alt="">
+                    <div class="notif-body">
+                        <p><strong>John Rivera</strong> commented on your post: “That looks useful.”</p>
+                        <span>18 minutes ago</span>
+                    </div>
+                    <span class="unread-dot" aria-label="Unread"></span>
+                </article>
+
+                <article class="notif-item read">
+                    <img class="notif-icon" src="../images/interaction/share.jpg" alt="">
+                    <div class="notif-body">
+                        <p><strong>Anna Cruz</strong> shared your post.</p>
+                        <span>1 hour ago</span>
+                    </div>
+                </article>
+
+                <article class="notif-item read">
+                    <img class="notif-icon" src="../images/others/logo.jpg" alt="">
+                    <div class="notif-body">
+                        <p><strong>Vanguardian</strong> has published a new community update.</p>
+                        <span>Yesterday</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

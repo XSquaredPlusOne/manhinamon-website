@@ -1,0 +1,282 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: #e4e6eb;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+.hdr {
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid #3e4042;
+    background: #242526;
+    padding: 10px;
+}
+
+.hdr-in {
+    height: 84px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.br {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e4e6eb;
+    text-decoration: none;
+}
+
+.br img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.br span {
+    display: flex;
+    flex-direction: column;
+}
+
+.br strong {
+    font-family: "Space Mono", monospace;
+    font-size: 23px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.br small {
+    margin-top: 2px;
+    color: #b0b3b8;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-a, .acct {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b0b3b8;
+    text-decoration: none;
+}
+.nav-a {
+    height: 44px;
+    width: 44px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.nav-a img, .acct img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+
+}
+
+.nav-a span {
+    display: none;
+}
+
+.nav-a:hover{
+    background: #3a3b3c;
+    color: #e4e6eb;
+}
+
+.acct {
+    width: 44px;
+    height: 44px;
+    margin-left: 6px;
+    border: 1px solid #3e4042;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-a[title="Notifications"] {
+    background: #3a3b3c;
+    color: #e4e6eb;
+}
+
+.content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1000px;
+    margin: 36px auto 60px;
+    padding: 0 20px;
+}
+
+.notif {
+    background: #000;
+}
+
+.notif-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #3e4042;
+}
+
+.notif-head h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.mark-read {
+    color: #b0b3b8;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.mark-read:hover {
+    color: #e4e6eb;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px 20px;
+}
+
+.tab {
+    padding: 8px 14px;
+    border-radius: 20px;
+    color: #b0b3b8;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tab:hover,
+.tab.active {
+    background: #3a3b3c;
+    color: #e4e6eb;
+}
+
+.notif-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 74px;
+    padding: 14px 20px;
+    border-top: 1px solid #3e4042;
+    border-bottom: 1px solid #3e4042;
+}
+
+.notif-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.notif-item.uread {
+    background: #242526;
+}
+
+.notif-item:hover {
+    background: #2e2f30;
+}
+
+.notif-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.notif-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.notif-body p {
+    margin: 0 0 5px;
+    line-height: 1.4;
+}
+
+.notif-body span {
+    color: #b0b3b8;
+    font-size: 13px;
+}
+
+.unread-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #4d98ff;
+}
+
+@media (max-width: 600px) {
+    .hdr-in {
+        height: 68px;
+        padding: 0 4px;
+    }
+
+    .br small {
+        display: none;
+    }
+
+    .br strong {
+        font-size: 17px;
+    }
+
+    .br img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .nav {
+        gap: 6px;
+    }
+
+    .acct,
+    .nav-a {
+        width: 40px;
+        height: 40px;
+    }
+
+    .content {
+        padding: 0 12px;
+        margin-top: 18px;
+    }
+
+    .notif-head {
+        padding: 16px;
+    }
+
+    .notif-head h1 {
+        font-size: 21px;
+    }
+
+    .tabs {
+        padding: 10px 16px;
+    }
+
+    .notif-item {
+        padding: 12px 16px;
+    }
+
+    .notif-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
