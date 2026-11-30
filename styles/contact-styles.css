@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     background: #000;
@@ -106,16 +110,9 @@ a {
     justify-content: center;
 }
 
-
-
-
-
-
 .content {
-    margin-top: 50px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
+    margin: 70px 0;
+    padding: 20px;
 }
 .text {
     background-color: #18191a;
@@ -127,6 +124,7 @@ a {
     font-family: "Inter";
     margin-left: 10px;
     margin: 0 0 0 10px;
+    margin: 5px 10px;
 }
 
 .text > p {
@@ -141,36 +139,38 @@ a {
     font-size: 18px;
     margin: 0px 10px;
     font-style: normal;
-    color: #7a7b7d;
+    color: #909090;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 500;
 }
 
-
+.align {
+    gap: 30px;
+    display: flex;
+    flex-direction: column;
+    max-width: 1000px;
+    margin: auto;
+}
 .social, .email, .number {
-    background-color: #18191a;
-    border-bottom: 3px solid #b0b3b8;
-    margin-top: 15px;
-}
-
-
-
+    background-color: #262626;
+    border-bottom: 5px solid #7a7a7c;
+    max-width: 980px;
+    padding: 10px;
+}   
 
 h1 {
     width: auto;
     font-family: "Inter";
     font-size: 33px;
     font-weight: bolder;
-    margin-left: 20px;
+    margin-left: 25px;
 }
-
-
-
-
 
 #platforms {
     padding:20px;
     align-items: center;
     margin: 20px 10px;
-    border-top:1px solid #ffffff;
+    border-top:1px solid #b0b3b8;
     background-color: #18191a;
     display: flex;
     flex-direction: row;
@@ -178,10 +178,10 @@ h1 {
     gap: 30px;
 }
 #platforms img {
-    height: 30px;
-    width: 30px;
+    height: 50px;
+    width: 50px;
     border-radius: 50%;
-    border: 1px solid #ffffff;
+    border: 1px solid #b0b3b8;
     align-self: center;
 }
 #platforms > a {
@@ -192,6 +192,7 @@ h1 {
     color: #ffffff;
     font-family: monospace;
     font-size: 20px;
+    gap: 10px;
 }
 
 
@@ -199,7 +200,7 @@ h1 {
     padding:20px;
     align-items: center;
     margin: 20px 10px;
-    border-top:1px solid #ffffff;
+    border-top:1px solid #b0b3b8;
     background-color: #18191a;
     display: flex;
     flex-direction: row;
@@ -207,8 +208,8 @@ h1 {
     gap: 20px;
 }
 #email img {
-    height:30px;
-    width: 30px;
+    height:50px;
+    width: 50px;
     border-radius: 50%;
     border: 1px solid #ffffff;
     align-self: center;
@@ -221,6 +222,7 @@ h1 {
     color: #ffffff;
     font-family: monospace;
     font-size: 20px;
+    gap: 10px;
 }
 
 
@@ -228,7 +230,7 @@ h1 {
     padding:20px;
     align-items: center;
     margin: 20px 10px;
-    border-top: 1px solid #ffffff;
+    border-top: 1px solid #b0b3b8;
     background-color: #18191a;
     display: flex;
     flex-direction: row;
@@ -238,14 +240,14 @@ h1 {
     flex-direction: column;
 }
 #number img {
-    height: 30px;
-    width: 30px;
+    height: 50px;
+    width: 50px;
     border-radius: 50%;
     border: 1px solid #ffffff;
     align-self: center;
 }
 
-#number > a {
+#number > div {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -256,6 +258,32 @@ h1 {
     gap:10px;
 }
 
+.catchy {
+    background-color: #18191a;
+    padding: 35px 20px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin: 50px 0 20px 0;
+    border-top:1px solid #3a3b3c ;
+    border-bottom:1px solid #3a3b3c ;
+}
+
+.catchy > h2 {
+    font-family: "Inter";
+    font-size: 33px;
+    margin: 0;
+    color: #e4e6eb;
+}
+.catchy p {
+    color: #909090;
+    font-size: 18px;
+}
+
+.catchy span {
+    color: #ffffff;
+    font-size: 40px;
+}
 
 
 footer.foot {
@@ -306,6 +334,64 @@ footer.foot p {
 
 
 @media (max-width: 600px) {
+    .hdr {
+        padding: 8px;
+    }
+    .hdr-in {
+        height: 72px;
+        padding: 0 8px;
+    }
+    .br {
+        gap: 6px;
+    }
+    .br img {
+        width: 38px;
+        height: 38px;
+    }
+    .br strong {
+        font-size: 12px;
+    }
+    .br small {
+        display: none;
+    }
+    .nav {
+        gap: 1px;
+    }
+    .nav-a {
+        width: 32px;
+        height: 32px;
+    }
+    .nav-a img {
+        width: 22px;
+        height: 22px;
+    }
+    .acct {
+        width: 32px;
+        height: 32px;
+        margin-left: 1px;
+    }
+    .acct img {
+        width: 22px;
+        height: 22px;
+    }
+
+
+    
+    .text h1 {
+        font-size: 39px;
+    }
+    .text p { 
+        font-size: 18px;
+    }
+    #time {
+        font-size: 16px;
+    }
+
+    #platforms img, #email img, #number img {
+        height: 30px;
+        width: 30px;
+    }
+
     footer.foot {
         padding: 28px 20px;
         grid-template-columns: 1fr;
