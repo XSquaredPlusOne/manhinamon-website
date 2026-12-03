@@ -109,3 +109,102 @@ a {
     align-items: center;
     justify-content: center;
 }
+
+.body {
+    padding-top: 30px;
+    max-width: 1020px;
+    margin: auto;
+}
+
+.content {
+    border: 3px solid #3e4042;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.name {
+    border-bottom: 2px solid #3e4042;
+}
+.name h2 {
+    font-size: 24px;
+    margin: 0 0 6px 5px;
+}
+.meta {
+    margin: 0 0 12px 5px;
+    color: #b0b3b8;
+    font-size: 13px;
+}
+.issue {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+    margin: 16px;
+}
+.post-text {
+    margin: 0 0 10px;
+    line-height: 1.5;
+}
+#image {
+    display: grid;
+    gap: 10px;
+}
+
+#image img {
+    width: 100%;
+    height: 280px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.int {
+    display: flex;
+    margin: 10px auto 0;
+    flex: 1;
+    border-top: 3px solid #3e4042 ;
+    justify-content: space-between;
+    padding: 10px 30px;
+}
+.react, .comment, .share {
+    display: flex;
+    width: 50px;
+    align-items: center;
+    border: 2px solid #000;
+    border-radius: 20px;
+    padding: 2px 8px;
+    justify-content: space-between;
+}
+.react:hover, .comment:hover, .share:hover {
+    border: 2px solid #b0b3b8;
+}
+
+.react img, .comment img, .share img {
+    height: 30px;
+    width: 30px;
+    border-radius: 5px;
+
+}
+
+@media (max-width: 600px) {
+    #image {
+        grid-template-columns: 1fr;
+    }
+
+    #image img {
+        height: 220px;
+    }
+
+    .body {
+        padding: 16px;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .issue {
+        margin: 12px 0;
+    }
+}
