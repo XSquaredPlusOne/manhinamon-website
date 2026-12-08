@@ -88,14 +88,13 @@ a {
     width: 26px;
     height: 26px;
     border-radius: 50%;
-
 }
 
 .nav-a span {
     display: none;
 }
 
-.nav-a:hover{
+.nav-a:hover {
     background: #3a3b3c;
     color: #e4e6eb;
 }
@@ -171,7 +170,7 @@ a {
     margin: 100px 0;
 }
 
-form {
+.demo-form {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -179,7 +178,9 @@ form {
     margin: auto;
 }
 
-form input {
+.demo-form input {
+    box-sizing: border-box;
+    width: 100%;
     border: 3px solid #3a3b3c;
     border-radius: 10px;
     padding: 10px;
@@ -218,7 +219,7 @@ button:hover {
     justify-content: center;
 }
 
-.logopt a {
+.logopt button {
     text-decoration: none;
     align-content: center;
     text-align: center;
@@ -229,14 +230,33 @@ button:hover {
     border-radius: 10px;
 }
 
-.logopt a:hover {
+.logopt button:hover {
     background-color: #3e4042;
+}
+
+.demo-form button,
+.logopt button {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.logopt button {
+    width: 110px;
+    height: 40px;
+    border: 3px solid #3e4042;
+    border-radius: 10px;
+    font-size: 14px;
 }
 
 footer {
     margin: auto auto 0;
 }
 
+@media (max-width: 900px) {
+    .hdr-in {
+        padding: 0 16px;
+    }
+}
 
 @media (max-width: 600px) {
     .hdr {
@@ -293,7 +313,7 @@ footer {
     .madeacc p {
         font-size: 20px;
     }
-    .logopt a {
+    .logopt button {
         font-size: 15px;
         width: 85px;
     }

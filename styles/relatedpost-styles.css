@@ -88,14 +88,13 @@ a {
     width: 26px;
     height: 26px;
     border-radius: 50%;
-
 }
 
 .nav-a span {
     display: none;
 }
 
-.nav-a:hover{
+.nav-a:hover {
     background: #3a3b3c;
     color: #e4e6eb;
 }
@@ -114,6 +113,97 @@ a {
     padding-top: 30px;
     max-width: 1020px;
     margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.composer {
+    margin-bottom: 0;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 2px solid #3e4042;
+    border-radius: 15px;
+    background: #18191a;
+}
+
+.composer-avatar {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #3e4042;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.composer-form {
+    flex: 1;
+}
+
+.composer textarea {
+    width: 100%;
+    height: 70px;
+    min-height: 70px;
+    box-sizing: border-box;
+    resize: none;
+    overflow-y: auto;
+    border: 1px solid #3e4042;
+    border-radius: 10px;
+    outline: none;
+    background: #242526;
+    color: #e4e6eb;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 10px 12px;
+}
+
+.composer textarea::placeholder {
+    color: #b0b3b8;
+}
+
+.composer textarea:focus {
+    border-color: #b0b3b8;
+}
+
+.composer-actions {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.photo-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b0b3b8;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.photo-button img {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+}
+
+.post-button {
+    border: 0;
+    border-radius: 8px;
+    background: #e4e6eb;
+    color: #18191a;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.post-button:hover {
+    background: #fff;
 }
 
 .content {
@@ -123,6 +213,16 @@ a {
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+#new-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.body > .content {
+    margin: 0;
 }
 .name {
     border-bottom: 2px solid #3e4042;
@@ -147,12 +247,12 @@ a {
     margin: 0 0 10px;
     line-height: 1.5;
 }
-#image {
+#image, .image {
     display: grid;
     gap: 10px;
 }
 
-#image img {
+#image img, .image img {
     width: 100%;
     height: 280px;
     border-radius: 10px;
@@ -167,32 +267,238 @@ a {
     justify-content: space-between;
     padding: 10px 30px;
 }
-.react, .comment, .share {
+.int-action {
     display: flex;
-    width: 50px;
+    min-width: 74px;
     align-items: center;
-    border: 2px solid #000;
+    gap: 8px;
+    border: 2px solid transparent;
     border-radius: 20px;
     padding: 2px 8px;
     justify-content: space-between;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
 }
-.react:hover, .comment:hover, .share:hover {
-    border: 2px solid #b0b3b8;
+.int-action:hover,
+.int-action[aria-pressed="true"] {
+    border-color: #b0b3b8;
 }
 
-.react img, .comment img, .share img {
+.int-action:focus-visible,
+.cf textarea:focus-visible,
+.cs:focus-visible {
+    outline: 2px solid #e4e6eb;
+    outline-offset: 2px;
+}
+
+.int-action:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.int-action img {
     height: 30px;
     width: 30px;
     border-radius: 5px;
+}
 
+.count {
+    min-width: 1ch;
+    text-align: center;
+}
+
+.cm {
+    margin: 40px 16px 10px;
+    padding-top: 12px;
+    border-top: 1px solid #3e4042;
+}
+
+.cm[hidden] {
+    display: none;
+}
+
+.cl {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.ci {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.cava {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.cbody {
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #242526;
+    overflow-wrap: anywhere;
+}
+
+.cby {
+    font-size: 13px;
+}
+
+.ctext {
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.cf {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.cf textarea {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    box-sizing: border-box;
+    resize: none;
+    overflow-y: auto;
+    border: 1px solid #3e4042;
+    border-radius: 10px;
+    padding: 8px 12px;
+    background: #242526;
+    color: #e4e6eb;
+    font: inherit;
+}
+
+.cs {
+    border: 0;
+    border-radius: 8px;
+    padding: 0 16px;
+    background: #e4e6eb;
+    color: #18191a;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cs:hover {
+    background: #fff;
+}
+
+.msg {
+    min-height: 1em;
+    margin: 8px 0 0;
+    color: #b0b3b8;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .hdr-in {
+        padding: 0 16px;
+    }
 }
 
 @media (max-width: 600px) {
-    #image {
+    .hdr {
+        padding: 8px;
+    }
+    .hdr-in {
+        height: 72px;
+        padding: 0 8px;
+    }
+    .br {
+        gap: 6px;
+    }
+    .br img {
+        width: 38px;
+        height: 38px;
+    }
+    .br strong {
+        font-size: 12px;
+    }
+    .br small {
+        display: none;
+    }
+    .nav {
+        gap: 1px;
+    }
+    .nav-a {
+        width: 32px;
+        height: 32px;
+    }
+    .nav-a img {
+        width: 22px;
+        height: 22px;
+    }
+    .acct {
+        width: 32px;
+        height: 32px;
+        margin-left: 1px;
+    }
+    .acct img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .composer {
+        height: 100px;
+        box-sizing: border-box;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .composer-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .composer-form {
+        min-width: 0;
+    }
+
+    .composer textarea {
+        height: 44px;
+        min-height: 44px;
+        padding: 6px 8px;
+        font-size: 14px;
+    }
+
+    .composer-actions {
+        margin-top: 4px;
+        min-height: 26px;
+    }
+
+    .photo-button {
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .photo-button img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .post-button {
+        padding: 5px 9px;
+        font-size: 12px;
+    }
+
+    #image, .image {
         grid-template-columns: 1fr;
     }
 
-    #image img {
+    #image img, .image img {
         height: 220px;
     }
 
@@ -202,6 +508,23 @@ a {
 
     .content {
         padding: 16px;
+    }
+
+    .int {
+        padding: 10px 4px;
+    }
+
+    .cm {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .cf textarea {
+        padding: 8px;
+    }
+
+    .cs {
+        padding: 0 10px;
     }
 
     .issue {

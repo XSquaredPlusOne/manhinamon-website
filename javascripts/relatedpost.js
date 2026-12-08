@@ -3,56 +3,46 @@ const composerForm = document.querySelector("#composer-form");
 const concernText = document.querySelector("#concern-text");
 const concernPhoto = document.querySelector("#concern-photo");
 const newPosts = document.querySelector("#new-posts");
+const samplePost = document.querySelector("#concern-sample");
 let postSequence = 0;
 
 composerForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const post = document.createElement("article");
-    post.className = "content";
+    const post = samplePost.cloneNode(true);
     post.id = `concern-${Date.now()}-${++postSequence}`;
-    post.innerHTML = `
-        <div class="name">
-            <h2>Earl James Manhinamon</h2>
-            <p class="meta">Posted just now · Community concern</p>
-        </div>
-        <div class="dtls">
-            <div class="issue">
-                <p class="post-text"></p>
-                <div class="image"></div>
-            </div>
-            <div class="int">
-                    <button class="int-action react" type="button" data-action="react" aria-label="React to concern" aria-pressed="false">
-                        <img src="../images/interaction/react.jpg" alt="">
-                        <span class="count">0</span>
-                    </button>
-                    <button class="int-action comment" type="button" data-action="comment" aria-label="Comment on concern" aria-expanded="false">
-                        <img src="../images/interaction/comment.jpg" alt="">
-                        <span class="count">0</span>
-                    </button>
-                    <button class="int-action share" type="button" data-action="share" aria-label="Copy concern link">
-                        <img src="../images/interaction/share.jpg" alt="">
-                        <span class="count">0</span>
-                    </button>
-            </div>
-                <section class="cm" hidden aria-label="Comments">
-                    <ul class="cl"></ul>
-                    <form class="cf">
-                        <textarea aria-label="Write a comment" rows="2" maxlength="500" placeholder="Write a comment..." required></textarea>
-                        <button class="cs" type="submit">Comment</button>
-                    </form>
-                    <p class="msg" aria-live="polite"></p>
-                </section>
-        </div>
-    `;
-
+    post.querySelector(".meta").textContent = "Posted just now · Community concern";
     post.querySelector(".post-text").textContent = concernText.value.trim();
+
+    post.querySelectorAll(".count").forEach((count) => {
+        count.textContent = "0";
+    });
+
+    const comments = post.querySelector(".cm");
+    comments.hidden = true;
+    comments.querySelector(".cl").replaceChildren();
+    comments.querySelector(".msg").textContent = "";
+
+    const imageContainer = post.querySelector("#image");
+    imageContainer.removeAttribute("id");
+    imageContainer.className = "image";
+    imageContainer.replaceChildren();
+
+    const reactionButton = post.querySelector('[data-action="react"]');
+    reactionButton.setAttribute("aria-pressed", "false");
+
+    const commentButton = post.querySelector('[data-action="comment"]');
+    commentButton.setAttribute("aria-expanded", "false");
+
+    post.querySelectorAll(".int-action").forEach((button) => {
+        button.disabled = false;
+    });
 
     if (concernPhoto.files.length > 0) {
         const image = document.createElement("img");
         image.src = URL.createObjectURL(concernPhoto.files[0]);
         image.alt = "Uploaded concern";
-        post.querySelector(".image").appendChild(image);
+        imageContainer.appendChild(image);
     }
 
     newPosts.prepend(post);

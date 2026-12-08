@@ -188,6 +188,12 @@ a {
     font-size: 48px;
 }
 
+.category-note {
+    margin: 10px 0 0;
+    color: #b0b3b8;
+    font-size: 14px;
+}
+
 .cat-grid {
     border-top: 1px solid #3e4042;
     margin: 0;

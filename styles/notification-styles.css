@@ -1,7 +1,3 @@
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     margin: 0;
     background: #000;
@@ -88,14 +84,13 @@ a {
     width: 26px;
     height: 26px;
     border-radius: 50%;
-
 }
 
 .nav-a span {
     display: none;
 }
 
-.nav-a:hover{
+.nav-a:hover {
     background: #3a3b3c;
     color: #e4e6eb;
 }
@@ -141,9 +136,13 @@ a {
 }
 
 .mark-read {
+    border: 0;
+    padding: 0;
+    background: transparent;
     color: #b0b3b8;
+    font: inherit;
     font-size: 14px;
-    text-decoration: none;
+    cursor: not-allowed;
 }
 
 .mark-read:hover {
@@ -157,12 +156,15 @@ a {
 }
 
 .tab {
+    border: 0;
     padding: 8px 14px;
     border-radius: 20px;
+    background: transparent;
     color: #b0b3b8;
+    font: inherit;
     font-size: 14px;
     font-weight: 600;
-    text-decoration: none;
+    cursor: not-allowed;
 }
 
 .tab:hover,
@@ -223,6 +225,12 @@ a {
     flex: 0 0 auto;
     border-radius: 50%;
     background: #4d98ff;
+}
+
+@media (max-width: 900px) {
+    .hdr-in {
+        padding: 0 16px;
+    }
 }
 
 @media (max-width: 600px) {

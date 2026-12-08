@@ -42,11 +42,28 @@
 
 
     <div class="body">
+        <section class="composer" aria-label="Add a concern">
 
-        
+            <img class="composer-avatar" src="../images/navigation/account.jpg" alt="Your account">
+            <form class="composer-form" id="composer-form">
 
+                <textarea id="concern-text" rows="3" maxlength="500"
+                    placeholder="Share a concern in your community..." required></textarea>
 
-        <div class="content">
+                <div class="composer-actions">
+                    <label class="photo-button" for="concern-photo">
+                        <img src="../images/navigation/addpost.jpg" alt="">
+                        <span>Add photo</span>
+                    </label>
+                    <input id="concern-photo" type="file" accept="image/*" hidden>
+                    <button class="post-button" type="submit">Post concern</button>
+                </div>
+            </form>
+        </section>
+
+        <div id="new-posts"></div>
+
+        <article class="content" id="concern-sample">
 
             <div class="name">
                 <h2>Earl James Manhinamon</h2>
@@ -63,23 +80,33 @@
                 </div>
 
                 <div class="int">
-                    <div class="react">
+                    <button class="int-action react" type="button" data-action="react" aria-label="React to concern" aria-pressed="false">
                         <img src="../images/interaction/react.jpg" alt="">
-                        <p>1</p>
-                    </div>
-                    <div class="comment">
+                        <span class="count">1</span>
+                    </button>
+                    <button class="int-action comment" type="button" data-action="comment" aria-label="Comment on concern" aria-expanded="false">
                         <img src="../images/interaction/comment.jpg" alt="">
-                        <p>1</p>
-                    </div>
-                    <div class="share">
+                        <span class="count">1</span>
+                    </button>
+                    <button class="int-action share" type="button" data-action="share" aria-label="Copy concern link">
                         <img src="../images/interaction/share.jpg" alt="">
-                        <p>1</p>
-                    </div>
+                        <span class="count">1</span>
+                    </button>
                 </div>
+
+                <section class="cm" hidden aria-label="Comments">
+                    <ul class="cl"></ul>
+                    <form class="cf">
+                        <textarea aria-label="Write a comment" rows="2" maxlength="500" placeholder="Write a comment..." required></textarea>
+                        <button class="cs" type="submit">Comment</button>
+                    </form>
+                    <p class="msg" aria-live="polite"></p>
+                </section>
             </div>
-        
-        </div>
+
+        </article>
 
     </div>
+    <script src="../javascripts/relatedpost.js"></script>
 </body>
 </html>

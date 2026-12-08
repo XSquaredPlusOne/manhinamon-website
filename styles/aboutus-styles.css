@@ -265,6 +265,12 @@ footer.foot p {
     font-size: 15px;
 }
 
+@media (max-width: 900px) {
+    .hdr-in {
+        padding: 0 16px;
+    }
+}
+
 .foot-lnks {
     display: flex;
     gap: 22px;
