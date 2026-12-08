@@ -9,40 +9,30 @@ let postSequence = 0;
 composerForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    const text = concernText.value.trim();
+    if (!text) return;
+
     const post = samplePost.cloneNode(true);
     post.id = `concern-${Date.now()}-${++postSequence}`;
     post.querySelector(".meta").textContent = "Posted just now · Community concern";
-    post.querySelector(".post-text").textContent = concernText.value.trim();
+    post.querySelector(".post-text").textContent = text;
+    post.querySelectorAll(".count").forEach((count) => count.textContent = "0");
+    post.querySelector(".cm").hidden = true;
+    post.querySelector(".cl").replaceChildren();
+    post.querySelector(".msg").textContent = "";
+    post.querySelector('[data-action="react"]').setAttribute("aria-pressed", "false");
+    post.querySelector('[data-action="comment"]').setAttribute("aria-expanded", "false");
 
-    post.querySelectorAll(".count").forEach((count) => {
-        count.textContent = "0";
-    });
-
-    const comments = post.querySelector(".cm");
-    comments.hidden = true;
-    comments.querySelector(".cl").replaceChildren();
-    comments.querySelector(".msg").textContent = "";
-
-    const imageContainer = post.querySelector("#image");
-    imageContainer.removeAttribute("id");
-    imageContainer.className = "image";
-    imageContainer.replaceChildren();
-
-    const reactionButton = post.querySelector('[data-action="react"]');
-    reactionButton.setAttribute("aria-pressed", "false");
-
-    const commentButton = post.querySelector('[data-action="comment"]');
-    commentButton.setAttribute("aria-expanded", "false");
-
-    post.querySelectorAll(".int-action").forEach((button) => {
-        button.disabled = false;
-    });
+    const image = post.querySelector("#image");
+    image.removeAttribute("id");
+    image.className = "image";
+    image.replaceChildren();
 
     if (concernPhoto.files.length > 0) {
-        const image = document.createElement("img");
-        image.src = URL.createObjectURL(concernPhoto.files[0]);
-        image.alt = "Uploaded concern";
-        imageContainer.appendChild(image);
+        const uploadedImage = document.createElement("img");
+        uploadedImage.src = URL.createObjectURL(concernPhoto.files[0]);
+        uploadedImage.alt = "Uploaded concern";
+        image.appendChild(uploadedImage);
     }
 
     newPosts.prepend(post);
@@ -59,37 +49,36 @@ document.addEventListener("click", async (event) => {
     const status = post.querySelector(".msg");
     const count = button.querySelector(".count");
 
-    if (button.dataset.action === "react") {
-        const hasReacted = button.getAttribute("aria-pressed") === "true";
-        button.setAttribute("aria-pressed", String(!hasReacted));
-        count.textContent = String(Number(count.textContent) + (hasReacted ? -1 : 1));
-        status.textContent = hasReacted ? "Reaction removed." : "You reacted to this concern.";
-        return;
-    }
-
-    if (button.dataset.action === "comment") {
-        const comments = post.querySelector(".cm");
-        const isOpening = comments.hidden;
-        comments.hidden = !isOpening;
-        button.setAttribute("aria-expanded", String(isOpening));
-        if (isOpening) {
-            comments.querySelector("textarea").focus();
+    switch (button.dataset.action) {
+        case "react": {
+            const hasReacted = button.getAttribute("aria-pressed") === "true";
+            button.setAttribute("aria-pressed", String(!hasReacted));
+            count.textContent = String(Number(count.textContent) + (hasReacted ? -1 : 1));
+            status.textContent = hasReacted ? "Reaction removed." : "You reacted to this concern.";
+            break;
         }
-        return;
-    }
-
-    if (button.dataset.action === "share") {
-        button.disabled = true;
-        try {
-            const postUrl = new URL(window.location.href);
-            postUrl.hash = post.id;
-            await copyToClipboard(postUrl.href);
-            count.textContent = String(Number(count.textContent) + 1);
-            status.textContent = "Concern link copied.";
-        } catch {
-            status.textContent = "Could not copy the link. Check your browser clipboard permissions.";
-        } finally {
-            button.disabled = false;
+        case "comment": {
+            const comments = post.querySelector(".cm");
+            const isOpening = comments.hidden;
+            comments.hidden = !isOpening;
+            button.setAttribute("aria-expanded", String(isOpening));
+            if (isOpening) comments.querySelector("textarea").focus();
+            break;
+        }
+        case "share": {
+            button.disabled = true;
+            try {
+                const postUrl = new URL(window.location.href);
+                postUrl.hash = post.id;
+                await copyToClipboard(postUrl.href);
+                count.textContent = String(Number(count.textContent) + 1);
+                status.textContent = "Concern link copied.";
+            } catch {
+                status.textContent = "Could not copy the link. Check your browser clipboard permissions.";
+            } finally {
+                button.disabled = false;
+            }
+            break;
         }
     }
 });
