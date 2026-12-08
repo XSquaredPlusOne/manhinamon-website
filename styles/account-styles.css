@@ -234,12 +234,6 @@ button:hover {
     background-color: #3e4042;
 }
 
-.demo-form button,
-.logopt button {
-    cursor: not-allowed;
-    opacity: 0.65;
-}
-
 .logopt button {
     width: 110px;
     height: 40px;

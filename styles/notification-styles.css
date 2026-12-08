@@ -142,7 +142,6 @@ a {
     color: #b0b3b8;
     font: inherit;
     font-size: 14px;
-    cursor: not-allowed;
 }
 
 .mark-read:hover {
@@ -164,7 +163,6 @@ a {
     font: inherit;
     font-size: 14px;
     font-weight: 600;
-    cursor: not-allowed;
 }
 
 .tab:hover,
@@ -234,9 +232,17 @@ a {
 }
 
 @media (max-width: 600px) {
+    .hdr {
+        padding: 8px;
+    }
+
     .hdr-in {
-        height: 68px;
-        padding: 0 4px;
+        height: 72px;
+        padding: 0 8px;
+    }
+
+    .br {
+        gap: 6px;
     }
 
     .br small {
@@ -244,22 +250,37 @@ a {
     }
 
     .br strong {
-        font-size: 17px;
+        font-size: 12px;
     }
 
     .br img {
-        width: 42px;
-        height: 42px;
+        width: 38px;
+        height: 38px;
     }
 
     .nav {
-        gap: 6px;
+        gap: 1px;
     }
 
-    .acct,
     .nav-a {
-        width: 40px;
-        height: 40px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .nav-a img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .acct {
+        width: 32px;
+        height: 32px;
+        margin-left: 1px;
+    }
+
+    .acct img {
+        width: 22px;
+        height: 22px;
     }
 
     .content {
